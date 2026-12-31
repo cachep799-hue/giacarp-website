@@ -1,12 +1,5 @@
 /* ==========================================================================
-   DJ GIA CARP (giacarp.id.vn) — Interactive Mix Deck, Bio, Bank & Booking
-   Cách đăng nhạc thật lên website:
-   Tải file MP3 của bạn vào thư mục `music/` trên GitHub đúng các tên:
-     - music/set-01-vinahouse.mp3
-     - music/set-02-houselak.mp3
-     - music/set-03-edm-openformat.mp3
-   Web sẽ tự động nhận & phát file MP3 thật. Nếu chưa tải file lên, máy phát
-   sẽ chạy beat mẫu bằng Web Audio API để trình phát luôn hoạt động.
+   DJ GIA CARP (giacarp.id.vn) — Demo Set Deck, Profile Media, Bio & Booking
    ========================================================================== */
 
 (() => {
@@ -14,10 +7,10 @@
 
   const TRACKS = [
     {
-      title: 'Vina House Nonstop Set 01',
-      styleLabel: 'Vina House',
-      genre: 'VINA HOUSE · 138 BPM',
-      desc: 'Slot nhạc chính cho thể loại Vina House — tải file music/set-01-vinahouse.mp3 lên GitHub để phát bản mix gốc của DJ Gia Carp.',
+      title: 'Demo Set 01 — Peak Time',
+      styleLabel: 'High Energy · All Genres',
+      genre: 'HIGH ENERGY · 138 BPM',
+      desc: 'Nhịp độ cao trào, giàu năng lượng dành cho khung giờ bùng nổ trên sân khấu club và festival.',
       audioUrl: 'music/set-01-vinahouse.mp3',
       bpm: 138,
       demoSeconds: 90,
@@ -25,13 +18,12 @@
       scale: [0, 3, 7, 10, 12],
       pattern: [1, 0, 1, 1, 0, 1, 1, 0, 1, 0, 1, 1, 0, 1, 0, 1],
       waveSeed: 1.4,
-      isLocal: false,
     },
     {
-      title: 'Houselak Late Night Mix',
-      styleLabel: 'Houselak',
-      genre: 'HOUSELAK · 130 BPM',
-      desc: 'Slot nhạc dành cho Houselak — tải file music/set-02-houselak.mp3 lên GitHub để thay thế bản beat nghe thử.',
+      title: 'Demo Set 02 — Late Night Groove',
+      styleLabel: 'Groove · Club Mix',
+      genre: 'LATE NIGHT GROOVE · 130 BPM',
+      desc: 'Tiết tấu cuốn hút, bassline chắc gọn phù hợp cho không gian club đêm muộn và lounge sôi động.',
       audioUrl: 'music/set-02-houselak.mp3',
       bpm: 130,
       demoSeconds: 90,
@@ -39,13 +31,12 @@
       scale: [0, 2, 3, 7, 10],
       pattern: [1, 0, 0, 1, 0, 0, 1, 0, 1, 0, 1, 0, 0, 1, 0, 0],
       waveSeed: 2.9,
-      isLocal: false,
     },
     {
-      title: 'EDM & Open Format Live',
-      styleLabel: 'EDM · Open Format',
-      genre: 'EDM · OPEN FORMAT · 128 BPM',
-      desc: 'Slot nhạc cho EDM & Open Format — tải file music/set-03-edm-openformat.mp3 lên GitHub để phát trực tiếp.',
+      title: 'Demo Set 03 — All-Genre Live',
+      styleLabel: 'Multi-Genre · Live Set',
+      genre: 'ALL GENRES · 128 BPM',
+      desc: 'Kết hợp linh hoạt nhiều màu âm để giữ trọn nhiệt lượng xuyên suốt mọi loại hình sự kiện.',
       audioUrl: 'music/set-03-edm-openformat.mp3',
       bpm: 128,
       demoSeconds: 90,
@@ -53,7 +44,29 @@
       scale: [0, 3, 5, 7, 10],
       pattern: [1, 0, 1, 0, 1, 1, 0, 0, 1, 0, 1, 0, 1, 0, 1, 1],
       waveSeed: 4.5,
-      isLocal: false,
+    },
+  ];
+
+  const PROFILE_PHOTOS = [
+    {
+      src: 'assets/dj_press.jpg',
+      alt: 'Chân dung Profile DJ Gia Carp trong phòng thu',
+      caption: '01 · Press Portrait — DJ Gia Carp',
+    },
+    {
+      src: 'assets/dj_hero.jpg',
+      alt: 'DJ Gia Carp biểu diễn dưới ánh đèn sân khấu',
+      caption: '02 · Live Booth Silhouette — DJ Gia Carp',
+    },
+    {
+      src: 'assets/dj_club.jpg',
+      alt: 'Không khí sàn nhảy nhìn từ sau bục DJ',
+      caption: '03 · Mainstage Atmosphere — DJ Gia Carp',
+    },
+    {
+      src: 'assets/dj_booth_detail.jpg',
+      alt: 'Cận cảnh thao tác bàn mixer trong set diễn',
+      caption: '04 · Mixer Detail — DJ Gia Carp',
     },
   ];
 
@@ -84,7 +97,7 @@
     link.addEventListener('click', () => setDrawerOpen(false));
   });
 
-  // ---- Audio Deck (Real MP3 + Browser Upload + Web Audio Fallback) ----
+  // ---- Demo Set Audio Deck (MP3 + Web Audio Fallback) ----
   const playToggleBtn = document.getElementById('playToggleBtn');
   const deck = document.querySelector('.deck');
   const deckTitle = document.getElementById('deckTitle');
@@ -98,7 +111,6 @@
   const canvas = document.getElementById('waveformCanvas');
   const ctx = canvas.getContext('2d');
   const trackListEl = document.getElementById('trackList');
-  const localAudioInput = document.getElementById('localAudioInput');
 
   const audioEl = new Audio();
   audioEl.preload = 'metadata';
@@ -180,7 +192,7 @@
     TRACKS.forEach((track, idx) => {
       const btn = document.createElement('button');
       btn.type = 'button';
-      btn.className = `track-row${idx === currentTrackIndex ? ' is-active' : ''}${track.isLocal ? ' is-local' : ''}`;
+      btn.className = `track-row${idx === currentTrackIndex ? ' is-active' : ''}`;
       btn.id = `trackBtn${idx}`;
       btn.dataset.track = String(idx);
       btn.setAttribute('role', 'listitem');
@@ -199,11 +211,11 @@
 
       const bpmSpan = document.createElement('span');
       bpmSpan.className = 'track-bpm mono';
-      bpmSpan.textContent = track.isLocal ? 'LOCAL FILE' : `${track.bpm} BPM`;
+      bpmSpan.textContent = `${track.bpm} BPM`;
 
       const lenSpan = document.createElement('span');
       lenSpan.className = 'track-len mono';
-      lenSpan.textContent = track.isLocal ? 'Vừa chọn' : `music/*.mp3`;
+      lenSpan.textContent = formatTime(track.demoSeconds);
 
       btn.append(numSpan, nameSpan, styleSpan, bpmSpan, lenSpan);
       btn.addEventListener('click', () => loadTrack(idx, true));
@@ -211,7 +223,6 @@
     });
   };
 
-  // Web Audio Synth Fallback
   const ensureAudioCtx = () => {
     if (!audioCtx) {
       const AudioContextClass = window.AudioContext || window.webkitAudioContext;
@@ -284,7 +295,7 @@
   const setPlayingUI = (playing, statusText) => {
     isPlaying = playing;
     playToggleBtn.classList.toggle('is-playing', playing);
-    playToggleBtn.setAttribute('aria-label', playing ? 'Tạm dừng bản mix' : 'Phát bản mix');
+    playToggleBtn.setAttribute('aria-label', playing ? 'Tạm dừng Demo Set' : 'Phát Demo Set');
     deck.classList.toggle('is-deck-playing', playing);
     if (statusText) audioStatus.textContent = statusText;
   };
@@ -301,14 +312,14 @@
 
   const startSynthFallback = (track) => {
     if (!ensureAudioCtx()) {
-      setPlayingUI(false, 'Trình duyệt không hỗ trợ Web Audio');
+      setPlayingUI(false, 'Trình duyệt không hỗ trợ phát âm thanh');
       return;
     }
     playbackMode = 'synth';
     activeDuration = track.demoSeconds;
     deckDuration.textContent = formatTime(activeDuration);
     const stepMs = (60 / track.bpm / 4) * 1000;
-    setPlayingUI(true, `Beat mẫu (${track.bpm} BPM) — chưa thấy ${track.audioUrl}`);
+    setPlayingUI(true, `Đang phát demo · ${track.bpm} BPM`);
 
     const triggerStep = () => {
       const now = audioCtx.currentTime;
@@ -346,14 +357,9 @@
         }
         await audioEl.play();
         playbackMode = 'file';
-        setPlayingUI(true, track.isLocal ? 'Đang phát file từ máy' : 'Đang phát bản mix gốc');
+        setPlayingUI(true, `Đang phát · ${track.bpm} BPM`);
         return;
       } catch {
-        // File chưa được tải lên music/ hoặc trình duyệt chưa load được -> chạy beat mẫu
-        if (track.isLocal) {
-          setPlayingUI(false, 'Không phát được định dạng file này');
-          return;
-        }
         startSynthFallback(track);
       }
     } else {
@@ -400,7 +406,7 @@
     deckGenre.textContent = track.genre;
     deckDesc.textContent = track.desc;
     deckTime.textContent = '00:00';
-    deckDuration.textContent = track.isLocal ? '--:--' : formatTime(track.demoSeconds);
+    deckDuration.textContent = formatTime(track.demoSeconds);
 
     renderTrackList();
     bars = generateBars(track.waveSeed);
@@ -436,35 +442,131 @@
     drawWaveform();
   });
 
-  // Upload local audio files directly into the browser deck
-  localAudioInput.addEventListener('change', () => {
-    const files = Array.from(localAudioInput.files || []);
-    if (!files.length) return;
-    const firstNewIndex = TRACKS.length;
-    files.forEach((file, i) => {
-      const objectUrl = URL.createObjectURL(file);
-      const cleanName = file.name.replace(/\.[^.]+$/, '');
-      TRACKS.push({
-        title: cleanName,
-        styleLabel: 'Tệp vừa tải lên',
-        genre: 'LOCAL AUDIO PREVIEW',
-        desc: `Đang nghe thử trực tiếp tệp "${file.name}" từ máy của bạn (chỉ hiển thị tạm thời trên trình duyệt — để lưu vĩnh viễn hãy tải vào thư mục music/ trên GitHub).`,
-        audioUrl: objectUrl,
-        bpm: 128,
-        demoSeconds: 180,
-        rootFreq: 98,
-        scale: [0, 3, 7],
-        pattern: [1, 0, 1, 0],
-        waveSeed: 2.2 + firstNewIndex + i * 0.9,
-        isLocal: true,
-      });
-    });
-    localAudioInput.value = '';
-    loadTrack(firstNewIndex, true);
-  });
-
   window.addEventListener('resize', drawWaveform);
   loadTrack(0, false);
+
+  // ---- Profile Media Filter ----
+  const mediaFilterBtns = Array.from(document.querySelectorAll('[data-media-filter]'));
+  const videoGroup = document.getElementById('videoGroup');
+  const photoGroup = document.getElementById('photoGroup');
+
+  mediaFilterBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const filter = btn.dataset.mediaFilter;
+      mediaFilterBtns.forEach((b) => {
+        const active = b === btn;
+        b.classList.toggle('is-active', active);
+        b.setAttribute('aria-selected', String(active));
+      });
+      videoGroup.hidden = filter === 'photo';
+      photoGroup.hidden = filter === 'video';
+    });
+  });
+
+  // ---- Video Modal ----
+  const videoModal = document.getElementById('videoModal');
+  const videoModalStage = document.getElementById('videoModalStage');
+  const videoModalTitle = document.getElementById('videoModalTitle');
+  const videoModalDesc = document.getElementById('videoModalDesc');
+  const videoExternalLink = document.getElementById('videoExternalLink');
+  const closeVideoModalBtn = document.getElementById('closeVideoModalBtn');
+
+  const closeVideoModal = () => {
+    videoModal.hidden = true;
+    videoModal.setAttribute('aria-hidden', 'true');
+    videoModalStage.innerHTML = '';
+  };
+
+  document.querySelectorAll('.video-card').forEach((card) => {
+    card.addEventListener('click', () => {
+      const title = card.dataset.videoTitle;
+      const desc = card.dataset.videoDesc;
+      const src = card.dataset.videoSrc;
+      const poster = card.dataset.videoPoster;
+      const external = card.dataset.videoExternal;
+
+      videoModalTitle.textContent = title;
+      videoModalDesc.textContent = desc;
+      videoExternalLink.href = external;
+      videoModalStage.innerHTML = '';
+
+      if (src) {
+        const video = document.createElement('video');
+        video.src = src;
+        video.poster = poster;
+        video.controls = true;
+        video.playsInline = true;
+        videoModalStage.appendChild(video);
+      } else {
+        const img = document.createElement('img');
+        img.src = poster;
+        img.alt = title;
+        const note = document.createElement('div');
+        note.className = 'video-stage-note';
+        const p = document.createElement('p');
+        p.textContent = 'Xem đầy đủ các video biểu diễn trực tiếp mới nhất của DJ Gia Carp trên YouTube & TikTok.';
+        note.appendChild(p);
+        videoModalStage.append(img, note);
+      }
+
+      videoModal.hidden = false;
+      videoModal.setAttribute('aria-hidden', 'false');
+    });
+  });
+
+  closeVideoModalBtn.addEventListener('click', closeVideoModal);
+  videoModal.addEventListener('click', (e) => {
+    if (e.target === videoModal) closeVideoModal();
+  });
+
+  // ---- Photo Lightbox ----
+  const photoModal = document.getElementById('photoModal');
+  const photoModalImg = document.getElementById('photoModalImg');
+  const photoModalCaption = document.getElementById('photoModalCaption');
+  const photoDownloadLink = document.getElementById('photoDownloadLink');
+  const closePhotoModalBtn = document.getElementById('closePhotoModalBtn');
+  const prevPhotoBtn = document.getElementById('prevPhotoBtn');
+  const nextPhotoBtn = document.getElementById('nextPhotoBtn');
+  let activePhotoIdx = 0;
+
+  const showPhoto = (idx) => {
+    activePhotoIdx = (idx + PROFILE_PHOTOS.length) % PROFILE_PHOTOS.length;
+    const item = PROFILE_PHOTOS[activePhotoIdx];
+    photoModalImg.src = item.src;
+    photoModalImg.alt = item.alt;
+    photoModalCaption.textContent = item.caption;
+    photoDownloadLink.href = item.src;
+  };
+
+  const closePhotoModal = () => {
+    photoModal.hidden = true;
+    photoModal.setAttribute('aria-hidden', 'true');
+  };
+
+  document.querySelectorAll('.photo-card').forEach((card) => {
+    card.addEventListener('click', () => {
+      showPhoto(parseInt(card.dataset.photoIdx, 10));
+      photoModal.hidden = false;
+      photoModal.setAttribute('aria-hidden', 'false');
+    });
+  });
+
+  prevPhotoBtn.addEventListener('click', () => showPhoto(activePhotoIdx - 1));
+  nextPhotoBtn.addEventListener('click', () => showPhoto(activePhotoIdx + 1));
+  closePhotoModalBtn.addEventListener('click', closePhotoModal);
+  photoModal.addEventListener('click', (e) => {
+    if (e.target === photoModal) closePhotoModal();
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      if (!videoModal.hidden) closeVideoModal();
+      if (!photoModal.hidden) closePhotoModal();
+    } else if (!photoModal.hidden) {
+      if (e.key === 'ArrowLeft') showPhoto(activePhotoIdx - 1);
+      if (e.key === 'ArrowRight') showPhoto(activePhotoIdx + 1);
+    }
+  });
 
   // ---- Bilingual Bio Switcher ----
   const langBtns = Array.from(document.querySelectorAll('.lang-btn'));
@@ -500,7 +602,7 @@
   const copyFeedback = document.getElementById('copyFeedback');
   const epkSummary =
     'DJ Gia Carp (giacarp.id.vn)\n' +
-    'Thể loại: Vina House, Houselak, EDM, Open Format\n' +
+    'Thể loại: Tất cả các thể loại nhạc (All Genres)\n' +
     'Đào tạo: Trường Đại học Sư phạm Nghệ thuật Trung ương (National University of Art Education)\n' +
     'Tiểu sử (VI): Đam mê âm nhạc từ năm 14 tuổi, theo học chính quy tại Trường ĐH Sư phạm Nghệ thuật Trung ương để mang đến những set nhạc bứt phá và cháy hết mình.\n' +
     'Zalo: 0389311563 | Gmail: djgiacarp@gmail.com\n' +
@@ -535,7 +637,7 @@
     });
   });
 
-  // ---- Booking Form (Static-friendly Gmail Draft + Copy for Zalo) ----
+  // ---- Booking Form ----
   const bookingForm = document.getElementById('bookingForm');
   const formError = document.getElementById('formError');
   const bookingSuccess = document.getElementById('bookingSuccess');
