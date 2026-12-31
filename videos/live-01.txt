@@ -1,0 +1,2 @@
+Placeholder cho video biểu diễn 01: live-01.mp4
+Tải file MP4 đặt tên đúng là `live-01.mp4` vào thư mục này để web tự phát trong mục Video biểu diễn.

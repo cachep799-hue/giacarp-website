@@ -7,10 +7,10 @@
 
   const TRACKS = [
     {
-      title: 'Demo Set 01 — Peak Time',
-      styleLabel: 'High Energy · All Genres',
-      genre: 'HIGH ENERGY · 138 BPM',
-      desc: 'Nhịp độ cao trào, giàu năng lượng dành cho khung giờ bùng nổ trên sân khấu club và festival.',
+      title: 'Demo Set 01 — Vina House',
+      styleLabel: 'Vina House',
+      genre: 'VINA HOUSE · 138 BPM',
+      desc: 'Nhịp độ cao trào, giàu năng lượng đặc trưng của Vina House cho khung giờ bùng nổ trên sân khấu club và festival.',
       audioUrl: 'music/set-01-vinahouse.mp3',
       bpm: 138,
       demoSeconds: 90,
@@ -20,10 +20,10 @@
       waveSeed: 1.4,
     },
     {
-      title: 'Demo Set 02 — Late Night Groove',
-      styleLabel: 'Groove · Club Mix',
-      genre: 'LATE NIGHT GROOVE · 130 BPM',
-      desc: 'Tiết tấu cuốn hút, bassline chắc gọn phù hợp cho không gian club đêm muộn và lounge sôi động.',
+      title: 'Demo Set 02 — Houselak',
+      styleLabel: 'Houselak',
+      genre: 'HOUSELAK · 130 BPM',
+      desc: 'Tiết tấu cuốn hút, bassline chắc gọn đậm chất Houselak phù hợp cho không gian club đêm muộn và lounge sôi động.',
       audioUrl: 'music/set-02-houselak.mp3',
       bpm: 130,
       demoSeconds: 90,
@@ -33,10 +33,10 @@
       waveSeed: 2.9,
     },
     {
-      title: 'Demo Set 03 — All-Genre Live',
-      styleLabel: 'Multi-Genre · Live Set',
-      genre: 'ALL GENRES · 128 BPM',
-      desc: 'Kết hợp linh hoạt nhiều màu âm để giữ trọn nhiệt lượng xuyên suốt mọi loại hình sự kiện.',
+      title: 'Demo Set 03 — EDM & Open Format',
+      styleLabel: 'EDM · Open Format',
+      genre: 'EDM · OPEN FORMAT · 128 BPM',
+      desc: 'Kết hợp linh hoạt giữa EDM và Open Format để giữ trọn nhiệt lượng xuyên suốt mọi loại hình sự kiện.',
       audioUrl: 'music/set-03-edm-openformat.mp3',
       bpm: 128,
       demoSeconds: 90,
@@ -496,6 +496,18 @@
         video.poster = poster;
         video.controls = true;
         video.playsInline = true;
+        video.addEventListener('error', () => {
+          videoModalStage.innerHTML = '';
+          const img = document.createElement('img');
+          img.src = poster;
+          img.alt = title;
+          const note = document.createElement('div');
+          note.className = 'video-stage-note';
+          const p = document.createElement('p');
+          p.textContent = 'Xem đầy đủ các video biểu diễn trực tiếp mới nhất của DJ Gia Carp trên YouTube & TikTok.';
+          note.appendChild(p);
+          videoModalStage.append(img, note);
+        });
         videoModalStage.appendChild(video);
       } else {
         const img = document.createElement('img');
@@ -602,7 +614,7 @@
   const copyFeedback = document.getElementById('copyFeedback');
   const epkSummary =
     'DJ Gia Carp (giacarp.id.vn)\n' +
-    'Thể loại: Tất cả các thể loại nhạc (All Genres)\n' +
+    'Thể loại: Open Format (Vina House, Houselak, EDM, Open Format)\n' +
     'Đào tạo: Trường Đại học Sư phạm Nghệ thuật Trung ương (National University of Art Education)\n' +
     'Tiểu sử (VI): Đam mê âm nhạc từ năm 14 tuổi, theo học chính quy tại Trường ĐH Sư phạm Nghệ thuật Trung ương để mang đến những set nhạc bứt phá và cháy hết mình.\n' +
     'Zalo: 0389311563 | Gmail: djgiacarp@gmail.com\n' +
