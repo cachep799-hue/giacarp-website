@@ -1,0 +1,2 @@
+Placeholder cho bản nhạc: set-03-edm-openformat.mp3
+Thay bằng file MP3 thật đặt đúng tên: music/set-03-edm-openformat.mp3

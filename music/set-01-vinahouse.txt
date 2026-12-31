@@ -1,0 +1,2 @@
+Placeholder cho bản nhạc: set-01-vinahouse.mp3
+Thay bằng file MP3 thật đặt đúng tên: music/set-01-vinahouse.mp3

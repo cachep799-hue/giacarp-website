@@ -1,40 +1,29 @@
-# GIACARP — Website quảng bá DJ (`giacarp.id.vn`)
+# DJ Gia Carp — Website chính thức (`giacarp.id.vn`)
 
-Trang web tĩnh (HTML / CSS / JS thuần) sẵn sàng triển khai miễn phí lên **Cloudflare Pages**, **GitHub Pages**, **Vercel**, hoặc **Netlify**.
+Thể loại nổi bật: **Vina House · Houselak · EDM · Open Format**
 
 ## Cấu trúc thư mục
 
-- `index.html` — Cấu trúc trang, lịch diễn, hồ sơ EPK, technical rider và form đặt lịch
-- `styles.css` — Giao diện chủ đề dark obsidian kết hợp điểm nhấn tungsten amber
-- `script.js` — Trình nghe thử Web Audio API, bộ lọc lịch diễn, sao chép EPK và xử lý form booking
+- `index.html` — Trang chính thức (Hero, Kho nhạc & upload nghe thử, Tiểu sử song ngữ VI/EN, Technical Rider, Liên hệ & MB Bank QR)
+- `styles.css` — Giao diện editorial tối với điểm nhấn tungsten amber
+- `script.js` — Trình phát MP3 thật từ thư mục `music/` (tự động fallback sang beat mẫu nếu chưa tải file lên), upload nghe thử trên trình duyệt, chuyển ngôn ngữ tiểu sử, sao chép STK MB Bank / Zalo / Gmail / EPK
 - `assets/` — Hình ảnh biên tập (`dj_hero.jpg`, `dj_press.jpg`, `dj_club.jpg`)
+- `music/` — Thư mục chứa file nhạc `.mp3` của bạn để website tự phát
 
-## Cách tùy chỉnh thông tin nhanh
+## Cách tải nhạc lên website (qua GitHub → tự cập nhật Vercel)
 
-1. Đổi email `booking@giacarp.id.vn` và số Zalo/điện thoại trong `index.html` và `script.js`.
-2. Cập nhật link mạng xã hội (SoundCloud, Instagram, Mixcloud, YouTube) trong `index.html`.
-3. Cập nhật lịch diễn thực tế tại phần `<section id="shows">` trong `index.html`.
-4. Thay bản mix demo trong `script.js` bằng link MP3 thật hoặc nhúng iframe SoundCloud/Mixcloud.
+1. Mở repo trên GitHub → bấm vào thư mục **`music/`**.
+2. Bấm **Add file → Upload files**.
+3. Tải các file `.mp3` của bạn lên với **đúng tên** sau:
+   - `set-01-vinahouse.mp3`
+   - `set-02-houselak.mp3`
+   - `set-03-edm-openformat.mp3`
+4. Bấm **Commit changes** → Vercel tự động cập nhật website sau khoảng 10 giây!
 
-## Gợi ý trỏ DNS tại Tenten.vn
+> **Mẹo:** GitHub giới hạn file tải trực tiếp trên web khoảng **25 MB/file**. Nếu bản mix dài hơn 25 MB, hãy đăng lên **SoundCloud / Diijam / YouTube** hoặc giảm bitrate MP3 (128–160 kbps) để nhẹ hơn khi khách nghe trên điện thoại.
 
-Tên miền `giacarp.id.vn` hiện đang dùng nameserver:
-- `ns-b1.tenten.vn`
-- `ns-b2.tenten.vn`
-- `ns-b3.tenten.vn`
+## Thông tin liên hệ & Banking
 
-### Phương án A — GitHub Pages
-Tạo bản ghi tại trang quản lý DNS Tenten:
-- 4 bản ghi `A` cho `@`:
-  - `185.199.108.153`
-  - `185.199.109.153`
-  - `185.199.110.153`
-  - `185.199.111.153`
-- 1 bản ghi `CNAME` cho `www` trỏ về `<tên-user-github>.github.io`
-
-### Phương án B — Vercel
-- Bản ghi `A` cho `@` -> `76.76.21.21` (hoặc IP cụ thể hiển thị trong Dashboard Vercel)
-- Bản ghi `CNAME` cho `www` -> `cname.vercel-dns.com`
-
-### Phương án C — Cloudflare Pages (Khuyến nghị: tốc độ nhanh tại VN + SSL miễn phí)
-Đổi nameserver tại Tenten sang 2 nameserver do Cloudflare cấp, sau đó kết nối `giacarp.id.vn` trong mục Custom Domains của Cloudflare Pages.
+- **Zalo:** `0389311563`
+- **Gmail:** `djgiacarp@gmail.com`
+- **MB Bank:** `206686868999`

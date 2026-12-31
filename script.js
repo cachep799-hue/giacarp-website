@@ -1,46 +1,59 @@
 /* ==========================================================================
-   GIACARP (giacarp.id.vn) — Interactive Mix Deck, Filters, EPK & Booking
-   Tip: Để dùng nhạc thật (MP3), thêm thuộc tính `audioUrl` vào từng track
-   hoặc nhúng iframe SoundCloud/Mixcloud thay cho Web Audio demo.
+   DJ GIA CARP (giacarp.id.vn) — Interactive Mix Deck, Bio, Bank & Booking
+   Cách đăng nhạc thật lên website:
+   Tải file MP3 của bạn vào thư mục `music/` trên GitHub đúng các tên:
+     - music/set-01-vinahouse.mp3
+     - music/set-02-houselak.mp3
+     - music/set-03-edm-openformat.mp3
+   Web sẽ tự động nhận & phát file MP3 thật. Nếu chưa tải file lên, máy phát
+   sẽ chạy beat mẫu bằng Web Audio API để trình phát luôn hoạt động.
    ========================================================================== */
 
 (() => {
   'use strict';
 
-  // ---- Track definitions (easy to edit with your real mixes) ----
   const TRACKS = [
     {
-      title: 'Đêm Không Ngủ Vol. 04',
-      genre: 'DEEP HOUSE · 122 BPM · F MINOR',
-      desc: 'Giai điệu ấm, bassline dày và tiết tấu vinyl phù hợp cho khung giờ mở màn hoặc rooftop lúc hoàng hôn.',
-      bpm: 122,
+      title: 'Vina House Nonstop Set 01',
+      styleLabel: 'Vina House',
+      genre: 'VINA HOUSE · 138 BPM',
+      desc: 'Slot nhạc chính cho thể loại Vina House — tải file music/set-01-vinahouse.mp3 lên GitHub để phát bản mix gốc của DJ Gia Carp.',
+      audioUrl: 'music/set-01-vinahouse.mp3',
+      bpm: 138,
       demoSeconds: 90,
-      rootFreq: 87.31, // F2
+      rootFreq: 82.41, // E2
       scale: [0, 3, 7, 10, 12],
-      pattern: [1, 0, 0, 1, 0, 0, 1, 0, 1, 0, 1, 0, 0, 1, 0, 0],
-      waveSeed: 1.7,
+      pattern: [1, 0, 1, 1, 0, 1, 1, 0, 1, 0, 1, 1, 0, 1, 0, 1],
+      waveSeed: 1.4,
+      isLocal: false,
     },
     {
-      title: 'Sài Gòn 03:00 AM',
-      genre: 'MELODIC TECHNO · 128 BPM · A MINOR',
-      desc: 'Nhịp trống dồn dập, lớp synth lan rộng và cao trào sắc nét dành cho khung giờ peak-time trong hầm club.',
+      title: 'Houselak Late Night Mix',
+      styleLabel: 'Houselak',
+      genre: 'HOUSELAK · 130 BPM',
+      desc: 'Slot nhạc dành cho Houselak — tải file music/set-02-houselak.mp3 lên GitHub để thay thế bản beat nghe thử.',
+      audioUrl: 'music/set-02-houselak.mp3',
+      bpm: 130,
+      demoSeconds: 90,
+      rootFreq: 98.0, // G2
+      scale: [0, 2, 3, 7, 10],
+      pattern: [1, 0, 0, 1, 0, 0, 1, 0, 1, 0, 1, 0, 0, 1, 0, 0],
+      waveSeed: 2.9,
+      isLocal: false,
+    },
+    {
+      title: 'EDM & Open Format Live',
+      styleLabel: 'EDM · Open Format',
+      genre: 'EDM · OPEN FORMAT · 128 BPM',
+      desc: 'Slot nhạc cho EDM & Open Format — tải file music/set-03-edm-openformat.mp3 lên GitHub để phát trực tiếp.',
+      audioUrl: 'music/set-03-edm-openformat.mp3',
       bpm: 128,
       demoSeconds: 90,
       rootFreq: 110.0, // A2
-      scale: [0, 2, 3, 7, 10],
-      pattern: [1, 0, 1, 0, 1, 1, 0, 0, 1, 0, 1, 0, 1, 0, 1, 1],
-      waveSeed: 3.1,
-    },
-    {
-      title: 'Bình Minh Trên Sông',
-      genre: 'BREAKBEAT · AFRO · 125 BPM · D MINOR',
-      desc: 'Bộ gõ linh hoạt pha âm hưởng organic nhẹ nhàng, đưa sàn nhảy chậm lại khi ánh sáng đầu ngày lên.',
-      bpm: 125,
-      demoSeconds: 90,
-      rootFreq: 73.42, // D2
       scale: [0, 3, 5, 7, 10],
-      pattern: [1, 0, 0, 1, 0, 1, 0, 1, 0, 0, 1, 0, 1, 0, 1, 0],
-      waveSeed: 4.8,
+      pattern: [1, 0, 1, 0, 1, 1, 0, 0, 1, 0, 1, 0, 1, 0, 1, 1],
+      waveSeed: 4.5,
+      isLocal: false,
     },
   ];
 
@@ -71,7 +84,7 @@
     link.addEventListener('click', () => setDrawerOpen(false));
   });
 
-  // ---- Interactive Waveform & Web Audio Preview Deck ----
+  // ---- Audio Deck (Real MP3 + Browser Upload + Web Audio Fallback) ----
   const playToggleBtn = document.getElementById('playToggleBtn');
   const deck = document.querySelector('.deck');
   const deckTitle = document.getElementById('deckTitle');
@@ -84,11 +97,18 @@
   const waveformWrap = document.getElementById('waveformWrap');
   const canvas = document.getElementById('waveformCanvas');
   const ctx = canvas.getContext('2d');
-  const trackBtns = Array.from(document.querySelectorAll('.track-row'));
+  const trackListEl = document.getElementById('trackList');
+  const localAudioInput = document.getElementById('localAudioInput');
+
+  const audioEl = new Audio();
+  audioEl.preload = 'metadata';
+  audioEl.volume = parseFloat(volumeSlider.value);
 
   let currentTrackIndex = 0;
+  let playbackMode = 'none'; // 'file' | 'synth' | 'none'
   let isPlaying = false;
   let elapsedSeconds = 0;
+  let activeDuration = 90;
   let audioCtx = null;
   let masterGain = null;
   let stepTimer = null;
@@ -97,9 +117,14 @@
   let bars = [];
 
   const formatTime = (sec) => {
-    const s = Math.max(0, Math.floor(sec));
-    const m = Math.floor(s / 60);
+    if (!Number.isFinite(sec) || sec < 0) return '00:00';
+    const s = Math.floor(sec);
+    const h = Math.floor(s / 3600);
+    const m = Math.floor((s % 3600) / 60);
     const r = s % 60;
+    if (h > 0) {
+      return `${h}:${String(m).padStart(2, '0')}:${String(r).padStart(2, '0')}`;
+    }
     return `${String(m).padStart(2, '0')}:${String(r).padStart(2, '0')}`;
   };
 
@@ -132,8 +157,7 @@
     ctx.scale(dpr, dpr);
     ctx.clearRect(0, 0, width, height);
 
-    const track = TRACKS[currentTrackIndex];
-    const progress = Math.min(1, elapsedSeconds / track.demoSeconds);
+    const progress = activeDuration > 0 ? Math.min(1, elapsedSeconds / activeDuration) : 0;
     const total = bars.length;
     const gap = 3;
     const barW = Math.max(2, (width - gap * (total - 1)) / total);
@@ -144,20 +168,51 @@
       const ratio = i / total;
       const barH = Math.max(6, amp * (height - 10));
       const y = midY - barH / 2;
-
-      if (ratio <= progress) {
-        ctx.fillStyle = '#e8622a';
-      } else {
-        ctx.fillStyle = 'rgba(243, 239, 230, 0.22)';
-      }
-
+      ctx.fillStyle = ratio <= progress ? '#e8622a' : 'rgba(243, 239, 230, 0.22)';
       ctx.fillRect(x, y, barW, barH);
     });
 
     ctx.restore();
   };
 
-  const ensureAudio = () => {
+  const renderTrackList = () => {
+    trackListEl.innerHTML = '';
+    TRACKS.forEach((track, idx) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = `track-row${idx === currentTrackIndex ? ' is-active' : ''}${track.isLocal ? ' is-local' : ''}`;
+      btn.id = `trackBtn${idx}`;
+      btn.dataset.track = String(idx);
+      btn.setAttribute('role', 'listitem');
+
+      const numSpan = document.createElement('span');
+      numSpan.className = 'track-num mono';
+      numSpan.textContent = String(idx + 1).padStart(2, '0');
+
+      const nameSpan = document.createElement('span');
+      nameSpan.className = 'track-name';
+      nameSpan.textContent = track.title;
+
+      const styleSpan = document.createElement('span');
+      styleSpan.className = 'track-style';
+      styleSpan.textContent = track.styleLabel;
+
+      const bpmSpan = document.createElement('span');
+      bpmSpan.className = 'track-bpm mono';
+      bpmSpan.textContent = track.isLocal ? 'LOCAL FILE' : `${track.bpm} BPM`;
+
+      const lenSpan = document.createElement('span');
+      lenSpan.className = 'track-len mono';
+      lenSpan.textContent = track.isLocal ? 'Vừa chọn' : `music/*.mp3`;
+
+      btn.append(numSpan, nameSpan, styleSpan, bpmSpan, lenSpan);
+      btn.addEventListener('click', () => loadTrack(idx, true));
+      trackListEl.appendChild(btn);
+    });
+  };
+
+  // Web Audio Synth Fallback
+  const ensureAudioCtx = () => {
     if (!audioCtx) {
       const AudioContextClass = window.AudioContext || window.webkitAudioContext;
       if (!AudioContextClass) return false;
@@ -176,33 +231,31 @@
     const osc = audioCtx.createOscillator();
     const gain = audioCtx.createGain();
     osc.type = 'sine';
-    osc.frequency.setValueAtTime(140, time);
-    osc.frequency.exponentialRampToValueAtTime(42, time + 0.14);
+    osc.frequency.setValueAtTime(150, time);
+    osc.frequency.exponentialRampToValueAtTime(44, time + 0.13);
     gain.gain.setValueAtTime(0.85, time);
-    gain.gain.exponentialRampToValueAtTime(0.001, time + 0.34);
+    gain.gain.exponentialRampToValueAtTime(0.001, time + 0.3);
     osc.connect(gain);
     gain.connect(masterGain);
     osc.start(time);
-    osc.stop(time + 0.35);
+    osc.stop(time + 0.32);
   };
 
   const playHat = (time, open = false) => {
-    const bufferSize = Math.floor(audioCtx.sampleRate * (open ? 0.11 : 0.04));
+    const bufferSize = Math.floor(audioCtx.sampleRate * (open ? 0.1 : 0.035));
     const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
     const data = buffer.getChannelData(0);
-    for (let i = 0; i < bufferSize; i++) {
-      data[i] = Math.random() * 2 - 1;
-    }
+    for (let i = 0; i < bufferSize; i++) data[i] = Math.random() * 2 - 1;
     const noise = audioCtx.createBufferSource();
     noise.buffer = buffer;
 
     const filter = audioCtx.createBiquadFilter();
     filter.type = 'highpass';
-    filter.frequency.value = 6800;
+    filter.frequency.value = 7200;
 
     const gain = audioCtx.createGain();
-    gain.gain.setValueAtTime(open ? 0.16 : 0.09, time);
-    gain.gain.exponentialRampToValueAtTime(0.001, time + (open ? 0.1 : 0.038));
+    gain.gain.setValueAtTime(open ? 0.15 : 0.08, time);
+    gain.gain.exponentialRampToValueAtTime(0.001, time + (open ? 0.095 : 0.032));
 
     noise.connect(filter);
     filter.connect(gain);
@@ -217,85 +270,56 @@
     osc.type = 'sawtooth';
     osc.frequency.setValueAtTime(freq, time);
     filter.type = 'lowpass';
-    filter.frequency.setValueAtTime(420, time);
-    filter.frequency.exponentialRampToValueAtTime(160, time + 0.18);
+    filter.frequency.setValueAtTime(520, time);
+    filter.frequency.exponentialRampToValueAtTime(180, time + 0.17);
     gain.gain.setValueAtTime(0.24, time);
-    gain.gain.exponentialRampToValueAtTime(0.001, time + 0.22);
+    gain.gain.exponentialRampToValueAtTime(0.001, time + 0.21);
     osc.connect(filter);
     filter.connect(gain);
     gain.connect(masterGain);
     osc.start(time);
-    osc.stop(time + 0.24);
+    osc.stop(time + 0.22);
   };
 
-  const playPadChord = (time, rootFreq, scale) => {
-    [0, 1, 2].forEach((idx) => {
-      const semi = scale[idx % scale.length];
-      const freq = rootFreq * 2 * Math.pow(2, semi / 12);
-      const osc = audioCtx.createOscillator();
-      const filter = audioCtx.createBiquadFilter();
-      const gain = audioCtx.createGain();
-      osc.type = 'triangle';
-      osc.frequency.setValueAtTime(freq, time);
-      filter.type = 'lowpass';
-      filter.frequency.value = 950;
-      gain.gain.setValueAtTime(0.001, time);
-      gain.gain.linearRampToValueAtTime(0.045, time + 0.25);
-      gain.gain.exponentialRampToValueAtTime(0.001, time + 1.85);
-      osc.connect(filter);
-      filter.connect(gain);
-      gain.connect(masterGain);
-      osc.start(time);
-      osc.stop(time + 1.9);
-    });
+  const setPlayingUI = (playing, statusText) => {
+    isPlaying = playing;
+    playToggleBtn.classList.toggle('is-playing', playing);
+    playToggleBtn.setAttribute('aria-label', playing ? 'Tạm dừng bản mix' : 'Phát bản mix');
+    deck.classList.toggle('is-deck-playing', playing);
+    if (statusText) audioStatus.textContent = statusText;
   };
 
-  const stopPlayback = () => {
-    isPlaying = false;
+  const stopAll = (pausedLabel = true) => {
+    audioEl.pause();
     clearInterval(stepTimer);
     clearInterval(uiTimer);
     stepTimer = null;
     uiTimer = null;
-    playToggleBtn.classList.remove('is-playing');
-    playToggleBtn.setAttribute('aria-label', 'Phát bản mix');
-    deck.classList.remove('is-deck-playing');
-    audioStatus.textContent = elapsedSeconds > 0 ? 'Đã tạm dừng' : 'Sẵn sàng phát thử';
+    playbackMode = 'none';
+    setPlayingUI(false, pausedLabel && elapsedSeconds > 0 ? 'Đã tạm dừng' : 'Sẵn sàng phát');
   };
 
-  const startPlayback = () => {
-    if (!ensureAudio()) {
-      audioStatus.textContent = 'Trình duyệt không hỗ trợ Web Audio';
+  const startSynthFallback = (track) => {
+    if (!ensureAudioCtx()) {
+      setPlayingUI(false, 'Trình duyệt không hỗ trợ Web Audio');
       return;
     }
-
-    const track = TRACKS[currentTrackIndex];
-    const stepMs = (60 / track.bpm / 4) * 1000; // 16th notes
-    isPlaying = true;
-    playToggleBtn.classList.add('is-playing');
-    playToggleBtn.setAttribute('aria-label', 'Tạm dừng bản mix');
-    deck.classList.add('is-deck-playing');
-    audioStatus.textContent = `Đang phát thử · ${track.bpm} BPM`;
+    playbackMode = 'synth';
+    activeDuration = track.demoSeconds;
+    deckDuration.textContent = formatTime(activeDuration);
+    const stepMs = (60 / track.bpm / 4) * 1000;
+    setPlayingUI(true, `Beat mẫu (${track.bpm} BPM) — chưa thấy ${track.audioUrl}`);
 
     const triggerStep = () => {
       const now = audioCtx.currentTime;
       const step = stepIndex % 16;
-
-      if (step % 4 === 0) {
-        playKick(now);
-      }
-      if (step % 4 === 2) {
-        playHat(now, true);
-      } else if (step % 2 === 1) {
-        playHat(now, false);
-      }
+      if (step % 4 === 0) playKick(now);
+      if (step % 4 === 2) playHat(now, true);
+      else if (step % 2 === 1) playHat(now, false);
       if (track.pattern[step]) {
         const semi = track.scale[(Math.floor(stepIndex / 8) + step) % track.scale.length];
         playBass(now, track.rootFreq * Math.pow(2, semi / 12));
       }
-      if (step === 0 && (stepIndex / 16) % 2 === 0) {
-        playPadChord(now, track.rootFreq, track.scale);
-      }
-
       stepIndex++;
     };
 
@@ -303,7 +327,7 @@
     stepTimer = setInterval(triggerStep, stepMs);
     uiTimer = setInterval(() => {
       elapsedSeconds += 0.2;
-      if (elapsedSeconds >= track.demoSeconds) {
+      if (elapsedSeconds >= activeDuration) {
         elapsedSeconds = 0;
         stepIndex = 0;
       }
@@ -312,24 +336,73 @@
     }, 200);
   };
 
+  const startPlayback = async () => {
+    const track = TRACKS[currentTrackIndex];
+    if (track.audioUrl) {
+      try {
+        if (audioEl.dataset.src !== track.audioUrl) {
+          audioEl.src = track.audioUrl;
+          audioEl.dataset.src = track.audioUrl;
+        }
+        await audioEl.play();
+        playbackMode = 'file';
+        setPlayingUI(true, track.isLocal ? 'Đang phát file từ máy' : 'Đang phát bản mix gốc');
+        return;
+      } catch {
+        // File chưa được tải lên music/ hoặc trình duyệt chưa load được -> chạy beat mẫu
+        if (track.isLocal) {
+          setPlayingUI(false, 'Không phát được định dạng file này');
+          return;
+        }
+        startSynthFallback(track);
+      }
+    } else {
+      startSynthFallback(track);
+    }
+  };
+
+  audioEl.addEventListener('loadedmetadata', () => {
+    if (Number.isFinite(audioEl.duration) && audioEl.duration > 0) {
+      activeDuration = audioEl.duration;
+      deckDuration.textContent = formatTime(activeDuration);
+      drawWaveform();
+    }
+  });
+
+  audioEl.addEventListener('timeupdate', () => {
+    if (playbackMode === 'file') {
+      elapsedSeconds = audioEl.currentTime;
+      deckTime.textContent = formatTime(elapsedSeconds);
+      drawWaveform();
+    }
+  });
+
+  audioEl.addEventListener('ended', () => {
+    elapsedSeconds = 0;
+    setPlayingUI(false, 'Đã phát xong');
+    drawWaveform();
+  });
+
   const loadTrack = (index, autoPlay = false) => {
     currentTrackIndex = index;
     const track = TRACKS[index];
     const wasPlaying = isPlaying;
-    stopPlayback();
+    stopAll(false);
 
     elapsedSeconds = 0;
     stepIndex = 0;
+    activeDuration = track.demoSeconds;
+    audioEl.currentTime = 0;
+    audioEl.src = '';
+    audioEl.dataset.src = '';
+
     deckTitle.textContent = track.title;
     deckGenre.textContent = track.genre;
     deckDesc.textContent = track.desc;
     deckTime.textContent = '00:00';
-    deckDuration.textContent = formatTime(track.demoSeconds);
+    deckDuration.textContent = track.isLocal ? '--:--' : formatTime(track.demoSeconds);
 
-    trackBtns.forEach((btn, i) => {
-      btn.classList.toggle('is-active', i === index);
-    });
-
+    renderTrackList();
     bars = generateBars(track.waveSeed);
     drawWaveform();
 
@@ -339,116 +412,130 @@
   };
 
   playToggleBtn.addEventListener('click', () => {
-    if (isPlaying) stopPlayback();
+    if (isPlaying) stopAll(true);
     else startPlayback();
   });
 
-  trackBtns.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const idx = parseInt(btn.dataset.track, 10);
-      loadTrack(idx, true);
-    });
-  });
-
   volumeSlider.addEventListener('input', () => {
+    const val = parseFloat(volumeSlider.value);
+    audioEl.volume = val;
     if (masterGain && audioCtx) {
-      masterGain.gain.setTargetAtTime(parseFloat(volumeSlider.value), audioCtx.currentTime, 0.03);
+      masterGain.gain.setTargetAtTime(val, audioCtx.currentTime, 0.03);
     }
   });
 
   waveformWrap.addEventListener('click', (e) => {
     const rect = canvas.getBoundingClientRect();
     const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
-    elapsedSeconds = ratio * TRACKS[currentTrackIndex].demoSeconds;
+    const target = ratio * activeDuration;
+    elapsedSeconds = target;
+    if (playbackMode === 'file' && Number.isFinite(audioEl.duration)) {
+      audioEl.currentTime = target;
+    }
     deckTime.textContent = formatTime(elapsedSeconds);
     drawWaveform();
+  });
+
+  // Upload local audio files directly into the browser deck
+  localAudioInput.addEventListener('change', () => {
+    const files = Array.from(localAudioInput.files || []);
+    if (!files.length) return;
+    const firstNewIndex = TRACKS.length;
+    files.forEach((file, i) => {
+      const objectUrl = URL.createObjectURL(file);
+      const cleanName = file.name.replace(/\.[^.]+$/, '');
+      TRACKS.push({
+        title: cleanName,
+        styleLabel: 'Tệp vừa tải lên',
+        genre: 'LOCAL AUDIO PREVIEW',
+        desc: `Đang nghe thử trực tiếp tệp "${file.name}" từ máy của bạn (chỉ hiển thị tạm thời trên trình duyệt — để lưu vĩnh viễn hãy tải vào thư mục music/ trên GitHub).`,
+        audioUrl: objectUrl,
+        bpm: 128,
+        demoSeconds: 180,
+        rootFreq: 98,
+        scale: [0, 3, 7],
+        pattern: [1, 0, 1, 0],
+        waveSeed: 2.2 + firstNewIndex + i * 0.9,
+        isLocal: true,
+      });
+    });
+    localAudioInput.value = '';
+    loadTrack(firstNewIndex, true);
   });
 
   window.addEventListener('resize', drawWaveform);
   loadTrack(0, false);
 
-  // ---- Show filter tabs ----
-  const filterBtns = Array.from(document.querySelectorAll('.filter-btn'));
-  const showRows = Array.from(document.querySelectorAll('.show-row'));
+  // ---- Bilingual Bio Switcher ----
+  const langBtns = Array.from(document.querySelectorAll('.lang-btn'));
+  const bioVi = document.getElementById('bioVi');
+  const bioEn = document.getElementById('bioEn');
 
-  filterBtns.forEach((btn) => {
+  langBtns.forEach((btn) => {
     btn.addEventListener('click', () => {
-      const filter = btn.dataset.filter;
-      filterBtns.forEach((b) => {
+      const lang = btn.dataset.lang;
+      langBtns.forEach((b) => {
         const active = b === btn;
         b.classList.toggle('is-active', active);
         b.setAttribute('aria-selected', String(active));
       });
-      showRows.forEach((row) => {
-        row.hidden = filter !== 'all' && row.dataset.category !== filter;
+      bioVi.hidden = lang === 'en';
+      bioEn.hidden = lang === 'vi';
+      bioEn.classList.toggle('bio-block-en', lang === 'both');
+    });
+  });
+
+  // ---- Reusable Copy Helper ----
+  const copyText = async (text, onDone) => {
+    try {
+      await navigator.clipboard.writeText(text);
+      onDone(true);
+    } catch {
+      onDone(false);
+    }
+  };
+
+  // Copy EPK Summary
+  const copyEpkBtn = document.getElementById('copyEpkBtn');
+  const copyFeedback = document.getElementById('copyFeedback');
+  const epkSummary =
+    'DJ Gia Carp (giacarp.id.vn)\n' +
+    'Thể loại: Vina House, Houselak, EDM, Open Format\n' +
+    'Đào tạo: Trường Đại học Sư phạm Nghệ thuật Trung ương (National University of Art Education)\n' +
+    'Tiểu sử (VI): Đam mê âm nhạc từ năm 14 tuổi, theo học chính quy tại Trường ĐH Sư phạm Nghệ thuật Trung ương để mang đến những set nhạc bứt phá và cháy hết mình.\n' +
+    'Zalo: 0389311563 | Gmail: djgiacarp@gmail.com\n' +
+    'MB Bank: 206686868999';
+
+  copyEpkBtn.addEventListener('click', () => {
+    copyText(epkSummary, (ok) => {
+      copyFeedback.textContent = ok ? 'Đã sao chép tóm tắt EPK.' : 'Không thể sao chép tự động.';
+      setTimeout(() => (copyFeedback.textContent = ''), 3200);
+    });
+  });
+
+  // Copy Bank Account Number
+  const copyBankBtn = document.getElementById('copyBankBtn');
+  const bankFeedback = document.getElementById('bankFeedback');
+  copyBankBtn.addEventListener('click', () => {
+    copyText('206686868999', (ok) => {
+      bankFeedback.textContent = ok ? 'Đã sao chép: 206686868999 (MB Bank)' : 'Không thể sao chép tự động.';
+      setTimeout(() => (bankFeedback.textContent = ''), 3200);
+    });
+  });
+
+  // Copy Zalo & Email mini buttons
+  document.querySelectorAll('[data-copy]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const value = btn.dataset.copy;
+      const original = btn.textContent;
+      copyText(value, (ok) => {
+        btn.textContent = ok ? 'Đã chép' : 'Lỗi';
+        setTimeout(() => (btn.textContent = original), 2000);
       });
     });
   });
 
-  // ---- Copy EPK summary ----
-  const copyEpkBtn = document.getElementById('copyEpkBtn');
-  const copyFeedback = document.getElementById('copyFeedback');
-  const epkSummary =
-    'GIACARP (giacarp.id.vn) — DJ & Selector tại TP. Hồ Chí Minh. ' +
-    'Dòng nhạc: Deep House, Melodic Techno, Breakbeat. ' +
-    'Kinh nghiệm: 6+ năm, 140+ buổi diễn club, rooftop & sự kiện thương hiệu. ' +
-    'Rider chuẩn: 2-3x CDJ-3000 + DJM-A9 / Xone:96. ' +
-    'Booking: booking@giacarp.id.vn';
-
-  copyEpkBtn.addEventListener('click', async () => {
-    try {
-      await navigator.clipboard.writeText(epkSummary);
-      copyFeedback.textContent = 'Đã sao chép tóm tắt EPK.';
-    } catch {
-      copyFeedback.textContent = 'Không thể truy cập clipboard tự động.';
-    }
-    setTimeout(() => {
-      copyFeedback.textContent = '';
-    }, 3200);
-  });
-
-  // ---- RSVP Modal ----
-  const rsvpModal = document.getElementById('rsvpModal');
-  const rsvpTitle = document.getElementById('rsvpTitle');
-  const rsvpForm = document.getElementById('rsvpForm');
-  const rsvpDone = document.getElementById('rsvpDone');
-  const closeRsvpBtn = document.getElementById('closeRsvpBtn');
-
-  const closeModal = () => {
-    rsvpModal.hidden = true;
-    rsvpModal.setAttribute('aria-hidden', 'true');
-  };
-
-  document.querySelectorAll('.rsvp-btn').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      rsvpTitle.textContent = btn.dataset.event;
-      rsvpDone.hidden = true;
-      rsvpForm.hidden = false;
-      rsvpForm.reset();
-      rsvpModal.hidden = false;
-      rsvpModal.setAttribute('aria-hidden', 'false');
-    });
-  });
-
-  closeRsvpBtn.addEventListener('click', closeModal);
-  rsvpModal.addEventListener('click', (e) => {
-    if (e.target === rsvpModal) closeModal();
-  });
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && !rsvpModal.hidden) closeModal();
-  });
-
-  rsvpForm.addEventListener('submit', (e) => {
-    e.preventDefault();
-    const name = document.getElementById('rsvpName').value.trim();
-    const contact = document.getElementById('rsvpContact').value.trim();
-    if (!name || !contact) return;
-    rsvpForm.hidden = true;
-    rsvpDone.textContent = `Đã ghi nhận giữ chỗ cho ${name} (${contact}). Chúng tôi sẽ liên hệ trước ngày diễn.`;
-    rsvpDone.hidden = false;
-  });
-
-  // ---- Booking Form (Static-friendly Mailto + Copy Brief) ----
+  // ---- Booking Form (Static-friendly Gmail Draft + Copy for Zalo) ----
   const bookingForm = document.getElementById('bookingForm');
   const formError = document.getElementById('formError');
   const bookingSuccess = document.getElementById('bookingSuccess');
@@ -471,42 +558,37 @@
     const notes = document.getElementById('eventNotes').value.trim() || 'Không có ghi chú thêm.';
 
     if (!name || !contact || !location) {
-      formError.textContent = 'Vui lòng điền đầy đủ Họ tên/Đơn vị, Email/Zalo và Địa điểm.';
+      formError.textContent = 'Vui lòng điền đầy đủ Họ tên/Đơn vị, Zalo/Email và Địa điểm.';
       return;
     }
 
     lastBookingText = [
-      `Yêu cầu đặt lịch DJ GIACARP`,
+      'Yêu cầu đặt lịch DJ Gia Carp',
       `- Người liên hệ: ${name}`,
-      `- Email / Zalo: ${contact}`,
+      `- Zalo / Email: ${contact}`,
       `- Loại sự kiện: ${eventType}`,
       `- Ngày dự kiến: ${eventDate}`,
       `- Địa điểm: ${location}`,
       `- Ghi chú: ${notes}`,
     ].join('\n');
 
-    const subject = encodeURIComponent(`[Booking GIACARP] ${eventType} — ${eventDate}`);
+    const subject = encodeURIComponent(`[Booking DJ Gia Carp] ${eventType} — ${eventDate}`);
     const body = encodeURIComponent(lastBookingText);
-    mailtoDraftLink.href = `mailto:booking@giacarp.id.vn?subject=${subject}&body=${body}`;
+    mailtoDraftLink.href = `mailto:djgiacarp@gmail.com?subject=${subject}&body=${body}`;
 
     bookingSummaryText.textContent =
-      `Bản nháp đặt lịch cho "${eventType}" tại ${location} (${eventDate}) đã sẵn sàng. Bấm nút bên dưới để mở email hoặc sao chép gửi qua Zalo.`;
+      `Bản nháp đặt lịch "${eventType}" tại ${location} (${eventDate}) đã sẵn sàng. Bấm gửi qua Gmail hoặc sao chép gửi Zalo 0389311563.`;
 
     bookingForm.hidden = true;
     bookingSuccess.hidden = false;
   });
 
-  copyBookingBtn.addEventListener('click', async () => {
+  copyBookingBtn.addEventListener('click', () => {
     if (!lastBookingText) return;
-    try {
-      await navigator.clipboard.writeText(lastBookingText);
-      copyBookingBtn.textContent = 'Đã sao chép ✓';
-      setTimeout(() => {
-        copyBookingBtn.textContent = 'Sao chép nội dung';
-      }, 2400);
-    } catch {
-      copyBookingBtn.textContent = 'Không copy được';
-    }
+    copyText(lastBookingText, (ok) => {
+      copyBookingBtn.textContent = ok ? 'Đã sao chép ✓' : 'Không copy được';
+      setTimeout(() => (copyBookingBtn.textContent = 'Sao chép để gửi Zalo'), 2400);
+    });
   });
 
   resetFormBtn.addEventListener('click', () => {

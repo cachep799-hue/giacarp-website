@@ -1,0 +1,18 @@
+HƯỚNG DẪN TẢI NHẠC LÊN WEBSITE DJ GIA CARP (giacarp.id.vn)
+==========================================================
+
+1. Mở repository GitHub -> vào thư mục `music/`
+2. Bấm "Add file" -> "Upload files"
+3. Tải các file MP3 của bạn vào đây với ĐÚNG 1 trong 3 tên sau:
+   - set-01-vinahouse.mp3       (Vina House Nonstop Set 01)
+   - set-02-houselak.mp3        (Houselak Late Night Mix)
+   - set-03-edm-openformat.mp3  (EDM & Open Format Live)
+4. Bấm "Commit changes"
+5. Vercel sẽ tự động cập nhật web sau ~10 giây và trình phát trên
+   https://giacarp.id.vn sẽ tự phát file MP3 thật của bạn!
+
+Lưu ý:
+- GitHub upload trực tiếp qua trình duyệt hỗ trợ tốt nhất file <= 25 MB.
+- Có thể xóa các file ghi chú `.txt` sau khi bạn đã tải file `.mp3` thật lên.
+- Nếu muốn thêm bài thứ 4, 5..., chỉ cần tải file `.mp3` vào đây và thêm
+  một mục mới trong mảng `TRACKS` của file `script.js`.
