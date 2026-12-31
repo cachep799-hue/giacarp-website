@@ -938,6 +938,10 @@ textarea {
   transition: transform 380ms ease, filter 240ms ease;
 }
 
+.photo-card-tall img {
+  object-position: center center;
+}
+
 .photo-card:hover img {
   transform: scale(1.04);
   filter: contrast(1.06) brightness(1);
