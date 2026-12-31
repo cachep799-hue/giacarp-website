@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GIACARP — DJ &amp; Selector | House, Melodic Techno &amp; Breakbeat</title>
+  <meta name="description" content="Trang chính thức của GIACARP (giacarp.id.vn) — DJ &amp; Selector tại Việt Nam. Nghe mix mới nhất, xem lịch diễn, hồ sơ EPK và đặt lịch biểu diễn." />
+  <meta property="og:title" content="GIACARP — DJ &amp; Selector" />
+  <meta property="og:description" content="Deep House, Melodic Techno &amp; Breakbeat từ Sài Gòn. Nghe set mới và đặt lịch biểu diễn." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://giacarp.id.vn/" />
+  <meta name="theme-color" content="#0c0c0b" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230c0c0b'/%3E%3Ccircle cx='32' cy='32' r='22' fill='none' stroke='%23e8622a' stroke-width='4'/%3E%3Ccircle cx='32' cy='32' r='6' fill='%23f3efe6'/%3E%3C/svg%3E" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="grain-overlay" aria-hidden="true"></div>
+
+  <!-- Navigation -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="#top" class="brand" id="brandLink" aria-label="GIACARP Trang chủ">
+        <span class="brand-word">GIACARP</span>
+        <span class="brand-domain">.ID.VN</span>
+      </a>
+
+      <nav class="main-nav" id="mainNav" aria-label="Điều hướng chính">
+        <a href="#mixes" class="nav-link">Nghe thử</a>
+        <a href="#shows" class="nav-link">Lịch diễn</a>
+        <a href="#about" class="nav-link">Hồ sơ</a>
+        <a href="#rider" class="nav-link">Kỹ thuật</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="#booking" class="btn btn-primary btn-sm" id="navBookingBtn">Đặt lịch</a>
+        <button class="menu-toggle" id="menuToggle" aria-label="Mở menu" aria-expanded="false" aria-controls="mobileDrawer">
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer -->
+  <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+    <nav class="mobile-nav" aria-label="Menu di động">
+      <a href="#mixes" class="mobile-link">01 · Nghe thử</a>
+      <a href="#shows" class="mobile-link">02 · Lịch diễn</a>
+      <a href="#about" class="mobile-link">03 · Hồ sơ</a>
+      <a href="#rider" class="mobile-link">04 · Kỹ thuật</a>
+      <a href="#booking" class="mobile-link mobile-link-cta">Đặt lịch biểu diễn →</a>
+    </nav>
+  </div>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero" id="top">
+      <div class="hero-media">
+        <img src="assets/dj_hero.jpg" alt="GIACARP biểu diễn sau bàn vinyl và mixer trong không gian ánh đèn vàng ấm" class="hero-img" />
+        <div class="hero-scrim" aria-hidden="true"></div>
+      </div>
+
+      <div class="container hero-content">
+        <div class="hero-copy">
+          <p class="eyebrow mono">HOUSE · MELODIC TECHNO · BREAKBEAT</p>
+          <h1 class="hero-title">GIACARP</h1>
+          <p class="hero-lead">
+            Những chuyến hành trình âm thanh chậm rãi, sâu lắng rồi bùng nổ về sáng — được tuyển chọn riêng cho từng không gian club, lounge và sự kiện ngoài trời.
+          </p>
+
+          <div class="hero-cta-row">
+            <a href="#mixes" class="btn btn-primary" id="heroListenBtn">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                <path d="M4 2.5L13 8L4 13.5V2.5Z"/>
+              </svg>
+              Nghe set mẫu
+            </a>
+            <a href="#booking" class="btn btn-ghost" id="heroBookBtn">Đặt lịch biểu diễn</a>
+          </div>
+        </div>
+
+        <div class="hero-meta mono">
+          <div class="hero-meta-item">
+            <span class="meta-label">Căn cứ</span>
+            <span class="meta-value">Sài Gòn, Việt Nam</span>
+          </div>
+          <div class="hero-meta-item">
+            <span class="meta-label">Nhận show</span>
+            <span class="meta-value">Q1 / Q2 · 2027</span>
+          </div>
+          <div class="hero-meta-item">
+            <span class="meta-label">Tên miền</span>
+            <span class="meta-value">giacarp.id.vn</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Audio Mixes -->
+    <section class="section" id="mixes">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="section-index mono">01 / SETLIST &amp; AUDIO</p>
+            <h2 class="section-title">Bản mix nổi bật</h2>
+          </div>
+          <p class="section-note">
+            Trình phát mô phỏng bằng Web Audio API để nghe thử nhịp &amp; màu âm. Thay bằng đường dẫn MP3 hoặc SoundCloud thực tế của bạn trong <code>script.js</code>.
+          </p>
+        </div>
+
+        <div class="deck">
+          <div class="deck-top">
+            <button class="play-btn" id="playToggleBtn" aria-label="Phát bản mix">
+              <svg class="icon-play" width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M7 4.5L20 12L7 19.5V4.5Z"/>
+              </svg>
+              <svg class="icon-pause" width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <rect x="6" y="4.5" width="4.5" height="15"/>
+                <rect x="13.5" y="4.5" width="4.5" height="15"/>
+              </svg>
+            </button>
+
+            <div class="deck-now">
+              <p class="deck-kicker mono" id="deckGenre">DEEP HOUSE · 122 BPM · F MINOR</p>
+              <h3 class="deck-title" id="deckTitle">Đêm Không Ngủ Vol. 04</h3>
+              <p class="deck-desc" id="deckDesc">Giai điệu ấm, bassline dày và tiết tấu vinyl phù hợp cho khung giờ mở màn hoặc rooftop lúc hoàng hôn.</p>
+            </div>
+
+            <div class="deck-stats mono">
+              <span id="deckTime">00:00</span>
+              <span class="deck-divider">/</span>
+              <span id="deckDuration">01:30</span>
+            </div>
+          </div>
+
+          <div class="waveform-wrap" id="waveformWrap" aria-label="Thanh sóng âm tương tác">
+            <canvas id="waveformCanvas" width="1200" height="110"></canvas>
+          </div>
+
+          <div class="deck-controls">
+            <div class="deck-control-group mono">
+              <span class="status-indicator" id="audioStatus">Sẵn sàng phát thử</span>
+              <span class="bpm-meter" aria-hidden="true">
+                <span class="bpm-bar"></span>
+                <span class="bpm-bar"></span>
+                <span class="bpm-bar"></span>
+                <span class="bpm-bar"></span>
+              </span>
+            </div>
+
+            <label class="volume-control mono" for="volumeSlider">
+              <span>ÂM LƯỢNG</span>
+              <input type="range" id="volumeSlider" min="0" max="1" step="0.01" value="0.65" />
+            </label>
+          </div>
+
+          <div class="track-list" role="list" aria-label="Danh sách bản mix">
+            <button class="track-row is-active" data-track="0" id="trackBtn0" role="listitem">
+              <span class="track-num mono">01</span>
+              <span class="track-name">Đêm Không Ngủ Vol. 04</span>
+              <span class="track-style">Deep House</span>
+              <span class="track-bpm mono">122 BPM</span>
+              <span class="track-len mono">58:14</span>
+            </button>
+            <button class="track-row" data-track="1" id="trackBtn1" role="listitem">
+              <span class="track-num mono">02</span>
+              <span class="track-name">Sài Gòn 03:00 AM</span>
+              <span class="track-style">Melodic Techno</span>
+              <span class="track-bpm mono">128 BPM</span>
+              <span class="track-len mono">1:12:40</span>
+            </button>
+            <button class="track-row" data-track="2" id="trackBtn2" role="listitem">
+              <span class="track-num mono">03</span>
+              <span class="track-name">Bình Minh Trên Sông</span>
+              <span class="track-style">Breakbeat · Afro</span>
+              <span class="track-bpm mono">125 BPM</span>
+              <span class="track-len mono">49:30</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Upcoming Shows -->
+    <section class="section section-alt" id="shows">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="section-index mono">02 / TOUR &amp; SCHEDULE</p>
+            <h2 class="section-title">Lịch diễn sắp tới</h2>
+          </div>
+
+          <div class="filter-bar" role="tablist" aria-label="Lọc lịch diễn">
+            <button class="filter-btn is-active" data-filter="all" id="filterAll" role="tab" aria-selected="true">Tất cả</button>
+            <button class="filter-btn" data-filter="club" id="filterClub" role="tab" aria-selected="false">Club Night</button>
+            <button class="filter-btn" data-filter="festival" id="filterFestival" role="tab" aria-selected="false">Festival</button>
+            <button class="filter-btn" data-filter="private" id="filterPrivate" role="tab" aria-selected="false">Private</button>
+          </div>
+        </div>
+
+        <div class="shows-list" id="showsList">
+          <article class="show-row" data-category="club">
+            <div class="show-date mono">
+              <span class="show-day">16</span>
+              <span class="show-month">THG 01 · 2027</span>
+            </div>
+            <div class="show-info">
+              <h3 class="show-title">Subterranean Session #12</h3>
+              <p class="show-venue">The Observatory · TP. Hồ Chí Minh</p>
+            </div>
+            <div class="show-meta mono">23:30 – 02:30</div>
+            <div class="show-action">
+              <button class="btn btn-outline btn-sm rsvp-btn" data-event="Subterranean Session #12 — 16/01/2027">Giữ chỗ</button>
+            </div>
+          </article>
+
+          <article class="show-row" data-category="club">
+            <div class="show-date mono">
+              <span class="show-day">30</span>
+              <span class="show-month">THG 01 · 2027</span>
+            </div>
+            <div class="show-info">
+              <h3 class="show-title">Afterhours: Analog Only</h3>
+              <p class="show-venue">Savage Club · Hà Nội</p>
+            </div>
+            <div class="show-meta mono">01:00 – 04:00</div>
+            <div class="show-action">
+              <button class="btn btn-outline btn-sm rsvp-btn" data-event="Afterhours: Analog Only — 30/01/2027">Giữ chỗ</button>
+            </div>
+          </article>
+
+          <article class="show-row" data-category="festival">
+            <div class="show-date mono">
+              <span class="show-day">14</span>
+              <span class="show-month">THG 02 · 2027</span>
+            </div>
+            <div class="show-info">
+              <h3 class="show-title">Coastal Pulse Weekend</h3>
+              <p class="show-venue">Mỹ Khê Sunset Stage · Đà Nẵng</p>
+            </div>
+            <div class="show-meta mono">17:30 – 19:30</div>
+            <div class="show-action">
+              <button class="btn btn-outline btn-sm rsvp-btn" data-event="Coastal Pulse Weekend — 14/02/2027">Đăng ký vé</button>
+            </div>
+          </article>
+
+          <article class="show-row" data-category="private">
+            <div class="show-date mono">
+              <span class="show-day">27</span>
+              <span class="show-month">THG 02 · 2027</span>
+            </div>
+            <div class="show-info">
+              <h3 class="show-title">Đêm Ra Mắt Bộ Sưu Tập Mùa Xuân</h3>
+              <p class="show-venue">Private Gallery Space · Thảo Điền</p>
+            </div>
+            <div class="show-meta mono">20:00 – 23:00</div>
+            <div class="show-action">
+              <span class="status-tag mono">Khách mời</span>
+            </div>
+          </article>
+        </div>
+
+        <p class="shows-footnote mono">
+          * Lịch diễn hiện là dữ liệu mẫu. Bạn có thể cập nhật địa điểm thực tế dễ dàng trong file <code>index.html</code>.
+        </p>
+      </div>
+    </section>
+
+    <!-- About / Press Kit -->
+    <section class="section" id="about">
+      <div class="container about-grid">
+        <div class="about-media">
+          <img src="assets/dj_press.jpg" alt="Chân dung báo chí của DJ GIACARP trong phòng thu cùng tai nghe và kệ đĩa vinyl" class="about-img" />
+          <p class="media-caption mono">Ảnh báo chí (EPK) · Phòng thu Sài Gòn</p>
+        </div>
+
+        <div class="about-body">
+          <p class="section-index mono">03 / HỒ SƠ NGHỆ SĨ</p>
+          <h2 class="section-title">Âm nhạc có chiều sâu, không chạy theo ồn ào</h2>
+
+          <p class="about-text">
+            Bắt đầu từ thói quen sưu tầm đĩa vinyl cũ và những buổi chơi nhạc nhỏ tại phòng khách ở Sài Gòn, <strong>GIACARP</strong> xây dựng phong cách xoay quanh nhịp groove ấm áp của Deep House, lớp synth rộng của Melodic Techno và năng lượng phóng khoáng từ Breakbeat.
+          </p>
+          <p class="about-text">
+            Mỗi set diễn được lên cấu trúc như một câu chuyện liền mạch — tôn trọng không gian kiến trúc, hệ thống loa và cảm xúc thật của người nghe trên sàn nhảy. Phù hợp từ lounge boutique, sự kiện thời trang đến các đêm club kéo dài tới sáng.
+          </p>
+
+          <dl class="stats-row">
+            <div class="stat-item">
+              <dt class="mono">KINH NGHIỆM</dt>
+              <dd>6+ năm</dd>
+            </div>
+            <div class="stat-item">
+              <dt class="mono">BUỔI DIỄN</dt>
+              <dd>140+ show</dd>
+            </div>
+            <div class="stat-item">
+              <dt class="mono">KHU VỰC</dt>
+              <dd>Toàn quốc</dd>
+            </div>
+          </dl>
+
+          <div class="about-actions">
+            <button class="btn btn-primary" id="copyEpkBtn">Sao chép tóm tắt EPK</button>
+            <span class="copy-feedback mono" id="copyFeedback" role="status" aria-live="polite"></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Atmosphere Banner + Technical Rider -->
+    <section class="section-media-full" id="rider">
+      <div class="banner-photo-wrap">
+        <img src="assets/dj_club.jpg" alt="Góc nhìn từ sau bục DJ ra sàn nhảy chật kín dưới ánh đèn hổ phách" class="banner-photo" />
+        <div class="banner-scrim" aria-hidden="true"></div>
+        <div class="container banner-caption-wrap">
+          <p class="mono banner-quote">“Khoảnh khắc đẹp nhất là khi cả căn phòng cùng thở theo một nhịp bass.”</p>
+        </div>
+      </div>
+
+      <div class="container rider-section">
+        <div class="section-head">
+          <div>
+            <p class="section-index mono">04 / TECHNICAL RIDER</p>
+            <h2 class="section-title">Yêu cầu kỹ thuật</h2>
+          </div>
+          <p class="section-note">
+            Cấu hình tiêu chuẩn cho các buổi diễn club và sự kiện. Có thể linh hoạt điều chỉnh theo mặt bằng thực tế.
+          </p>
+        </div>
+
+        <div class="rider-grid">
+          <div class="rider-row">
+            <span class="rider-label mono">ĐẦU PHÁT (CDJ)</span>
+            <span class="rider-val">2–3× Pioneer DJ CDJ-3000 (hoặc CDJ-2000NXS2), kết nối Pro DJ Link đầy đủ</span>
+          </div>
+          <div class="rider-row">
+            <span class="rider-label mono">MIXER</span>
+            <span class="rider-val">Pioneer DJ DJM-A9 / DJM-900NXS2 hoặc Allen &amp; Heath Xone:96</span>
+          </div>
+          <div class="rider-row">
+            <span class="rider-label mono">VINYL (TÙY CHỌN)</span>
+            <span class="rider-val">2× Technics SL-1200/1210 MK2 trở lên đặt trên bệ chống rung</span>
+          </div>
+          <div class="rider-row">
+            <span class="rider-label mono">KIỂM ÂM (MONITOR)</span>
+            <span class="rider-val">Loa booth monitor công suất tốt, có nút chỉnh âm lượng độc lập tại bàn DJ</span>
+          </div>
+          <div class="rider-row">
+            <span class="rider-label mono">BÀN DJ &amp; ÁNH SÁNG</span>
+            <span class="rider-val">Chiều cao mặt bàn khoảng 95–100 cm, tránh đèn strobe chiếu thẳng vào mắt</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Booking -->
+    <section class="section section-alt" id="booking">
+      <div class="container booking-grid">
+        <div class="booking-info">
+          <p class="section-index mono">05 / BOOKING &amp; LIÊN HỆ</p>
+          <h2 class="section-title">Đặt lịch biểu diễn</h2>
+          <p class="about-text">
+            Gửi thông tin về ngày tổ chức, địa điểm và phong cách không gian. Tôi sẽ phản hồi báo giá và phương án setlist trong vòng 24 giờ.
+          </p>
+
+          <div class="contact-list">
+            <div class="contact-item">
+              <span class="contact-label mono">EMAIL</span>
+              <a href="mailto:booking@giacarp.id.vn" class="contact-value">booking@giacarp.id.vn</a>
+            </div>
+            <div class="contact-item">
+              <span class="contact-label mono">ZALO / ĐIỆN THOẠI</span>
+              <span class="contact-value">090x xxx xxx <span class="placeholder-hint">(cập nhật số của bạn)</span></span>
+            </div>
+            <div class="contact-item">
+              <span class="contact-label mono">KÊNH ÂM NHẠC</span>
+              <div class="social-links mono">
+                <a href="https://soundcloud.com" target="_blank" rel="noopener noreferrer">SoundCloud ↗</a>
+                <a href="https://instagram.com" target="_blank" rel="noopener noreferrer">Instagram ↗</a>
+                <a href="https://mixcloud.com" target="_blank" rel="noopener noreferrer">Mixcloud ↗</a>
+                <a href="https://youtube.com" target="_blank" rel="noopener noreferrer">YouTube ↗</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="booking-form-wrap">
+          <form id="bookingForm" class="booking-form" novalidate>
+            <div class="form-row-2">
+              <div class="field">
+                <label for="senderName" class="mono">HỌ TÊN / ĐƠN VỊ *</label>
+                <input type="text" id="senderName" name="senderName" placeholder="VD: Minh Anh · Saigon Rooftop" required />
+              </div>
+              <div class="field">
+                <label for="senderContact" class="mono">EMAIL HOẶC ZALO *</label>
+                <input type="text" id="senderContact" name="senderContact" placeholder="VD: event@club.vn" required />
+              </div>
+            </div>
+
+            <div class="form-row-2">
+              <div class="field">
+                <label for="eventType" class="mono">LOẠI SỰ KIỆN</label>
+                <select id="eventType" name="eventType">
+                  <option value="Club Night">Club Night</option>
+                  <option value="Lounge / Rooftop">Lounge / Rooftop</option>
+                  <option value="Festival / Stage">Festival / Stage</option>
+                  <option value="Brand / Fashion Event">Brand / Fashion Event</option>
+                  <option value="Tiệc riêng / Wedding Afterparty">Tiệc riêng / Wedding Afterparty</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="eventDate" class="mono">NGÀY DỰ KIẾN</label>
+                <input type="date" id="eventDate" name="eventDate" />
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="eventLocation" class="mono">ĐỊA ĐIỂM / THÀNH PHỐ *</label>
+              <input type="text" id="eventLocation" name="eventLocation" placeholder="VD: Quận 1, TP. Hồ Chí Minh" required />
+            </div>
+
+            <div class="field">
+              <label for="eventNotes" class="mono">THÔNG TIN THÊM (THỜI LƯỢNG, VIBE, THIẾT BỊ)</label>
+              <textarea id="eventNotes" name="eventNotes" rows="4" placeholder="Mô tả ngắn về khung giờ chơi, sức chứa và phong cách âm nhạc bạn mong muốn..."></textarea>
+            </div>
+
+            <p class="form-error mono" id="formError" role="alert"></p>
+
+            <button type="submit" class="btn btn-primary btn-block" id="submitBookingBtn">Gửi yêu cầu đặt lịch</button>
+          </form>
+
+          <div class="booking-success" id="bookingSuccess" hidden>
+            <p class="mono success-kicker">ĐÃ TẠO YÊU CẦU</p>
+            <h3 class="success-title">Cảm ơn bạn đã liên hệ GIACARP</h3>
+            <p class="about-text" id="bookingSummaryText"></p>
+            <div class="success-actions">
+              <a href="#" id="mailtoDraftLink" class="btn btn-primary btn-sm">Mở ứng dụng Email để gửi</a>
+              <button type="button" id="copyBookingBtn" class="btn btn-outline btn-sm">Sao chép nội dung</button>
+              <button type="button" id="resetFormBtn" class="btn btn-ghost btn-sm">Gửi yêu cầu khác</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- RSVP Modal -->
+  <div class="modal-backdrop" id="rsvpModal" hidden aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="rsvpTitle">
+    <div class="modal-panel">
+      <div class="modal-head">
+        <p class="mono modal-kicker">DANH SÁCH GIỮ CHỖ</p>
+        <button class="modal-close" id="closeRsvpBtn" aria-label="Đóng">×</button>
+      </div>
+      <h3 class="modal-title" id="rsvpTitle">Sự kiện</h3>
+      <p class="about-text">Để lại tên và email/Zalo để nhận thông báo sớm khi mở bán vé hoặc xác nhận guestlist.</p>
+      <form id="rsvpForm" class="booking-form">
+        <div class="field">
+          <label for="rsvpName" class="mono">HỌ TÊN *</label>
+          <input type="text" id="rsvpName" required placeholder="Tên của bạn" />
+        </div>
+        <div class="field">
+          <label for="rsvpContact" class="mono">EMAIL / ZALO *</label>
+          <input type="text" id="rsvpContact" required placeholder="email@domain.com hoặc số Zalo" />
+        </div>
+        <button type="submit" class="btn btn-primary btn-block" id="rsvpSubmitBtn">Xác nhận giữ chỗ</button>
+      </form>
+      <p class="mono rsvp-done" id="rsvpDone" hidden></p>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="brand-word">GIACARP</span>
+        <span class="footer-copy mono">© 2026 giacarp.id.vn · All rights reserved.</span>
+      </div>
+      <div class="footer-links mono">
+        <a href="#top">Lên đầu trang ↑</a>
+        <a href="#mixes">Nghe thử</a>
+        <a href="#shows">Lịch diễn</a>
+        <a href="#booking">Booking</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
