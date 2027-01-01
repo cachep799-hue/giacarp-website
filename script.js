@@ -180,7 +180,7 @@
       const ratio = i / total;
       const barH = Math.max(6, amp * (height - 10));
       const y = midY - barH / 2;
-      ctx.fillStyle = ratio <= progress ? '#e8622a' : 'rgba(243, 239, 230, 0.22)';
+      ctx.fillStyle = ratio <= progress ? '#f38cb4' : 'rgba(255, 224, 236, 0.24)';
       ctx.fillRect(x, y, barW, barH);
     });
 
